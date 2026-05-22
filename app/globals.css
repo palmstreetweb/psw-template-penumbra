@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #000000;
+  --paper: #FFFFFF;
+  --ink: #0A0A0A;
+  --on-dark: #FFFFFF;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+  
+  --color-bg: var(--bg);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-on-dark: var(--on-dark);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Grayscale + contrast filter for all images site-wide */
+img {
+  filter: grayscale(100%) contrast(1.05);
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+/* Focus indicators */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--on-dark);
+  outline-offset: 4px;
+}
+
+/* Adjust focus visible when background is paper (white) */
+.bg-paper a:focus-visible,
+.bg-paper button:focus-visible,
+.bg-paper select:focus-visible,
+.bg-paper input:focus-visible {
+  outline: 2px solid var(--ink);
+}
+
+/* Smooth custom transitions */
+.transition-custom {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hide scroll when menu is active */
+body.scroll-locked {
+  overflow: hidden !important;
+  height: 100dvh;
+}
+
+/* Horizontal scrolling keyframes */
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+/* Respect motion settings */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none !important;
+  }
+  * {
+    animation-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
 }

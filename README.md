@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Penumbra Festival Landing Page Template
 
-## Getting Started
+A stark, brutalist, monochrome landing page template designed for Palm Street Web's design gallery. Built using **Next.js 16.2**, **Tailwind CSS v4**, **TypeScript**, and **next/font**.
 
-First, run the development server:
+## Features
+- **Cinematic Monochrome Aesthetics**: Stark contrast layout using only pure black and white styling, combined with a site-wide grayscale filter for images.
+- **Single Source of Truth**: All copy, brand items, pricing tiers, and metadata are maintained in `lib/content.ts` for quick editing and rebranding.
+- **Accessible Navigation**: Desktop and mobile menus built with 44px+ tap targets, scroll locking, Escape-key dismissal, and active focus trapping.
+- **Integrated SEO Playbook**: OpenGraph dynamic generator, Sitemap, Robots, Apple touch icons, and structured JSON-LD schemas.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Tech Stack
+- **Framework**: Next.js 16.2 (App Router, Turbopack)
+- **Styling**: Tailwind CSS v4
+- **Typography**: Anton (Display) & Space Mono (Body/Labels)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup and Commands
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. **Configure environment variable**:
+   Copy `.env.example` to `.env.local` and add your Pexels API key:
+   ```bash
+   cp .env.example .env.local
+   # Edit .env.local to set your PEXELS_API_KEY
+   ```
 
-## Learn More
+3. **Fetch cinematic images**:
+   ```bash
+   node scripts/fetch-images.mjs "dramatic snow mountain peak" 1 landscape public/images/hero
+   node scripts/fetch-images.mjs "desert rock formation" 1 portrait public/images/loc-rock
+   node scripts/fetch-images.mjs "minimal desert horizon" 1 landscape public/images/loc-horizon
+   node scripts/fetch-images.mjs "nebula deep space stars" 1 portrait public/images/loc-space
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+4. **Run development server**:
+   ```bash
+   npm run dev
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+5. **Build for production**:
+   ```bash
+   npm run build
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Rebranding
+To customize the template for a different event, see [MIGRATION_NOTES.md](file:///Users/caleb/AI/templates/penumbra/MIGRATION_NOTES.md).
+To see design architecture, see [DECISIONS.md](file:///Users/caleb/AI/templates/penumbra/DECISIONS.md).
