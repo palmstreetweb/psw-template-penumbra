@@ -36,7 +36,7 @@ export default function Shop({ onAddToCart }: ShopProps) {
           {/* Left Column: Heading and Product Info */}
           <div className="lg:col-span-6 space-y-12">
             <div>
-              <h2 className="font-display text-[clamp(3rem,8vw,6.5rem)] leading-[0.9] tracking-tight uppercase border-b border-white/10 pb-6 mb-8">
+              <h2 className="font-display text-[clamp(3rem,8vw,6.5rem)] leading-[0.9] tracking-tight uppercase border-b border-white/10 pb-6 mb-8 scroll-reveal">
                 {shop.heading.toUpperCase()}
               </h2>
               <span className="font-mono text-xs tracking-widest text-white/40 uppercase block mb-4">
@@ -51,7 +51,7 @@ export default function Shop({ onAddToCart }: ShopProps) {
             </div>
 
             {/* Product Configuration */}
-            <div className="space-y-6 max-w-sm">
+            <div className="space-y-6 max-w-sm scroll-reveal">
               {/* Size Select */}
               <div className="flex flex-col gap-2">
                 <label htmlFor="size-select" className="font-mono text-xs tracking-widest text-white/50 uppercase">
@@ -131,7 +131,7 @@ export default function Shop({ onAddToCart }: ShopProps) {
 
           {/* Right Column: White T-Shirt Mockup */}
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
-            <div className="w-full max-w-md aspect-square bg-zinc-950 border border-white/10 flex items-center justify-center p-8 transition-transform duration-500 hover:scale-[1.01]">
+            <div className="w-full max-w-md aspect-square bg-zinc-950 border border-white/10 flex items-center justify-center p-8 transition-transform duration-500 hover:scale-[1.01] scroll-reveal-scale">
               <div className="relative w-full h-full max-w-xs aspect-[4/5] flex items-center justify-center">
                 <svg
                   viewBox="0 0 100 120"

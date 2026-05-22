@@ -80,3 +80,106 @@ body.scroll-locked {
     scroll-behavior: auto !important;
   }
 }
+
+/* On-Load Entry Animations for Hero */
+@keyframes hero-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-text-expand {
+  from {
+    letter-spacing: -0.05em;
+    opacity: 0;
+    transform: scale(0.98) translateY(10px);
+  }
+  to {
+    letter-spacing: -0.02em;
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-hero-fade {
+  animation: hero-fade-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hero-slide {
+  animation: hero-slide-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hero-text {
+  animation: hero-text-expand 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scroll-Driven Reveal Animations (Progressive Enhancement) */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @keyframes reveal-up {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes reveal-scale {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .scroll-reveal {
+    animation: reveal-up linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 25%;
+  }
+
+  .scroll-reveal-scale {
+    animation: reveal-scale linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 30%;
+  }
+
+  /* Staggered entries for passes */
+  .passes-stagger {
+    animation: reveal-up linear both;
+    animation-timeline: view();
+  }
+  
+  .passes-stagger:nth-child(1) {
+    animation-range: entry 2% cover 15%;
+  }
+  .passes-stagger:nth-child(2) {
+    animation-range: entry 6% cover 20%;
+  }
+  .passes-stagger:nth-child(3) {
+    animation-range: entry 10% cover 25%;
+  }
+  .passes-stagger:nth-child(4) {
+    animation-range: entry 14% cover 30%;
+  }
+}
+

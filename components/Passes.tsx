@@ -10,7 +10,7 @@ export default function Passes({ onRegister }: PassesProps) {
       <div className="max-w-7xl mx-auto">
         
         {/* Section Heading */}
-        <h2 className="font-display text-[clamp(3rem,10vw,8rem)] leading-none tracking-tight uppercase mb-16 border-b border-ink/20 pb-6 text-ink">
+        <h2 className="font-display text-[clamp(3rem,10vw,8rem)] leading-none tracking-tight uppercase mb-16 border-b border-ink/20 pb-6 text-ink scroll-reveal">
           {passes.heading.toUpperCase()}
         </h2>
 
@@ -19,7 +19,7 @@ export default function Passes({ onRegister }: PassesProps) {
           {passes.tiers.map((tier, idx) => (
             <div
               key={idx}
-              className="flex flex-col justify-between p-8 border-r border-b border-ink bg-paper hover:bg-black/5 transition-all duration-300 group"
+              className="flex flex-col justify-between p-8 border-r border-b border-ink bg-paper hover:bg-black/5 transition-all duration-300 group passes-stagger"
             >
               {/* Top part: Name & Price */}
               <div className="space-y-6">

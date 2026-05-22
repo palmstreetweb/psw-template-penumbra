@@ -5,7 +5,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-bg text-on-dark/60 font-mono text-xs tracking-widest pt-24 pb-12 px-6 md:px-12 border-t border-white/10">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 scroll-reveal">
         
         {/* Left Side: Brand Line */}
         <div className="text-center md:text-left">
