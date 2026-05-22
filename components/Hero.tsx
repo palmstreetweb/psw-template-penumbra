@@ -15,23 +15,21 @@ export default function Hero() {
       <div className="relative w-full flex flex-col justify-end mt-12 select-none">
         
         {/* Massive Display Text */}
-        <h1 className="w-full text-center leading-[0.85] tracking-tighter text-white font-display uppercase select-none pointer-events-none z-10 select-none overflow-hidden text-[clamp(4.5rem,21vw,18.5rem)]">
+        <h1 className="relative w-full text-center leading-[0.85] tracking-tighter text-white font-display uppercase select-none pointer-events-none z-20 overflow-hidden text-[clamp(5rem,22vw,20rem)]">
           {hero.word}
         </h1>
 
-        {/* Mountain Image Peak overlapping the type */}
-        <div className="relative w-full aspect-[16/9] max-w-6xl mx-auto px-4 -mt-[8vw] md:-mt-[10vw] z-20 transition-transform duration-700 hover:scale-[1.01]">
-          <div className="relative w-full h-full overflow-hidden border border-white/10 shadow-2xl">
-            <Image
-              src={hero.image.src}
-              alt={hero.image.alt}
-              fill
-              priority
-              sizes="(max-w-1200px) 100vw, 1200px"
-              className="object-cover object-bottom"
-              style={{ filter: "grayscale(100%) contrast(1.08)" }}
-            />
-          </div>
+        {/* Mountain Image Peak overlapping the type - Full Bleed */}
+        <div className="relative w-full aspect-[16/9] md:aspect-[21/9] lg:aspect-[24/10] -mt-[6vw] md:-mt-[8vw] z-10 transition-transform duration-700 hover:scale-[1.01] overflow-hidden">
+          <Image
+            src={hero.image.src}
+            alt={hero.image.alt}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-bottom"
+            style={{ filter: "grayscale(100%) contrast(1.08)" }}
+          />
         </div>
 
       </div>
