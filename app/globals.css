@@ -17,6 +17,17 @@
   --color-on-dark: var(--on-dark);
 }
 
+/* Custom Text Selection Highlight (Monochrome Inversion) */
+::selection {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.bg-paper ::selection {
+  background-color: #0a0a0a;
+  color: #ffffff;
+}
+
 /* Grayscale + contrast filter for all images site-wide */
 img {
   filter: grayscale(100%) contrast(1.05);
