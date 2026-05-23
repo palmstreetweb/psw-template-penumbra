@@ -7,6 +7,10 @@
   --on-dark: #FFFFFF;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 @theme {
   --font-display: var(--font-display);
   --font-mono: var(--font-mono);
