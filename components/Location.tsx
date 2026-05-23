@@ -32,7 +32,7 @@ export default function Location() {
             </div>
 
             {/* Nebula deep space photo (tall portrait) */}
-            <div className="relative aspect-[3/4] w-full max-w-md mx-auto lg:mx-0 overflow-hidden border border-white/10 group transition-transform duration-500 hover:scale-[1.02] scroll-reveal-scale">
+            <div className="relative aspect-[3/4] w-full max-w-md mx-auto lg:mx-0 overflow-hidden border border-white/10 group transition-transform duration-500 hover:scale-[1.02] scroll-reveal-scale parallax-up-el">
               <Image
                 src={location.images.space.src}
                 alt={location.images.space.alt}
@@ -52,7 +52,7 @@ export default function Location() {
           <div className="lg:col-span-7 relative flex flex-col gap-12 lg:gap-16">
             
             {/* Desert rock formation (portrait) */}
-            <div className="relative aspect-[3/4] w-full max-w-xl ml-auto overflow-hidden border border-white/10 group transition-transform duration-500 hover:scale-[1.02] scroll-reveal-scale">
+            <div className="relative aspect-[3/4] w-full max-w-xl ml-auto overflow-hidden border border-white/10 group transition-transform duration-500 hover:scale-[1.02] scroll-reveal-scale parallax-down-el">
               <Image
                 src={location.images.rock.src}
                 alt={location.images.rock.alt}
@@ -68,7 +68,7 @@ export default function Location() {
             </div>
 
             {/* Minimal desert horizon (small landscape) overlaying right side */}
-            <div className="relative lg:absolute lg:top-[60%] lg:-left-16 aspect-[16/10] w-full max-w-md mx-auto lg:mx-0 overflow-hidden border border-white/10 shadow-2xl z-30 transition-transform duration-500 hover:scale-[1.03] scroll-reveal-scale">
+            <div className="relative lg:absolute lg:top-[60%] lg:-left-16 aspect-[16/10] w-full max-w-md mx-auto lg:mx-0 overflow-hidden border border-white/10 shadow-2xl z-30 transition-transform duration-500 hover:scale-[1.03] scroll-reveal-scale parallax-up-el">
               <Image
                 src={location.images.horizon.src}
                 alt={location.images.horizon.alt}

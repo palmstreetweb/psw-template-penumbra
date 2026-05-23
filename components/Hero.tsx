@@ -20,7 +20,7 @@ export default function Hero() {
         </h1>
 
         {/* Mountain Image Peak overlapping the type - Full Bleed */}
-        <div className="relative w-full aspect-[16/9] md:aspect-[21/9] lg:aspect-[24/10] -mt-[6vw] md:-mt-[8vw] z-10 transition-transform duration-700 hover:scale-[1.01] overflow-hidden animate-hero-slide">
+        <div className="relative w-full aspect-[16/9] md:aspect-[21/9] lg:aspect-[24/10] -mt-[6vw] md:-mt-[8vw] z-10 transition-transform duration-700 hover:scale-[1.01] overflow-hidden animate-hero-slide parallax-hero-img">
           <Image
             src={hero.image.src}
             alt={hero.image.alt}
