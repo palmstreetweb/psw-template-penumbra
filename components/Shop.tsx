@@ -4,7 +4,7 @@ import { useState } from "react";
 import { shop } from "@/lib/content";
 
 interface ShopProps {
-  onAddToCart: (quantity: number) => void;
+  onAddToCart: (quantity: number, size: string) => void;
 }
 
 export default function Shop({ onAddToCart }: ShopProps) {
@@ -21,7 +21,7 @@ export default function Shop({ onAddToCart }: ShopProps) {
   };
 
   const handleAddToCart = () => {
-    onAddToCart(quantity);
+    onAddToCart(quantity, size);
     setAddedMessage(`ADDED ${quantity} × ${shop.product.name} (SIZE ${size}) TO CART`);
     setTimeout(() => {
       setAddedMessage("");

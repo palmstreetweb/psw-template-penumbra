@@ -8,22 +8,70 @@ import Passes from "@/components/Passes";
 import Shop from "@/components/Shop";
 import Marquee from "@/components/Marquee";
 import Footer from "@/components/Footer";
+import CartDrawer, { CartItem } from "@/components/CartDrawer";
 
 export default function Home() {
-  const [cartCount, setCartCount] = useState(0);
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [isCartOpen, setIsCartOpen] = useState(false);
 
-  const handleAddToCart = (quantity: number) => {
-    setCartCount((prev) => prev + quantity);
+  const cartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
+
+  const handleAddToCart = (quantity: number, size: string) => {
+    setCartItems((prev) => {
+      const existingIndex = prev.findIndex((item) => item.id === `tee-${size}`);
+      if (existingIndex !== -1) {
+        const newItems = [...prev];
+        newItems[existingIndex].quantity += quantity;
+        return newItems;
+      }
+      return [
+        ...prev,
+        {
+          id: `tee-${size}`,
+          name: "MONOLITH TEE",
+          price: 77.77,
+          quantity,
+          size,
+        },
+      ];
+    });
+    setIsCartOpen(true);
   };
 
-  const handleRegister = () => {
-    setCartCount((prev) => prev + 1);
+  const handleRegister = (name: string, price: string) => {
+    const priceNum = parseFloat(price.replace("$", ""));
+    setCartItems((prev) => {
+      const existingIndex = prev.findIndex((item) => item.id === `pass-${name}`);
+      if (existingIndex !== -1) {
+        const newItems = [...prev];
+        newItems[existingIndex].quantity += 1;
+        return newItems;
+      }
+      return [
+        ...prev,
+        {
+          id: `pass-${name}`,
+          name: `${name} REGISTRATION PASS`,
+          price: priceNum,
+          quantity: 1,
+        },
+      ];
+    });
+    setIsCartOpen(true);
+  };
+
+  const handleRemoveItem = (id: string) => {
+    setCartItems((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const handleClearCart = () => {
+    setCartItems([]);
   };
 
   return (
     <>
       {/* Navigation */}
-      <Navbar cartCount={cartCount} />
+      <Navbar cartCount={cartCount} onOpenCart={() => setIsCartOpen(true)} />
 
       {/* Main Content Sections */}
       <main className="flex flex-col flex-1">
@@ -45,6 +93,15 @@ export default function Home() {
 
       {/* Footer */}
       <Footer />
+
+      {/* Cart Drawer */}
+      <CartDrawer
+        isOpen={isCartOpen}
+        onClose={() => setIsCartOpen(false)}
+        cartItems={cartItems}
+        onRemoveItem={handleRemoveItem}
+        onClearCart={handleClearCart}
+      />
     </>
   );
 }

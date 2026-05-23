@@ -1,7 +1,7 @@
 import { passes } from "@/lib/content";
 
 interface PassesProps {
-  onRegister: () => void;
+  onRegister: (name: string, price: string) => void;
 }
 
 export default function Passes({ onRegister }: PassesProps) {
@@ -50,7 +50,7 @@ export default function Passes({ onRegister }: PassesProps) {
               {/* Bottom part: CTA Button */}
               <div className="pt-12">
                 <button
-                  onClick={onRegister}
+                  onClick={() => onRegister(tier.name, tier.price)}
                   className="w-full border border-ink py-3 text-xs tracking-widest font-mono font-bold uppercase transition-all duration-300 hover:bg-ink hover:text-paper focus-visible:outline focus-visible:outline-2"
                   aria-label={`Register for ${tier.name} tier`}
                 >

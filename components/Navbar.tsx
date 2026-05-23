@@ -5,9 +5,10 @@ import { nav, brand } from "@/lib/content";
 
 interface NavbarProps {
   cartCount: number;
+  onOpenCart: () => void;
 }
 
-export default function Navbar({ cartCount }: NavbarProps) {
+export default function Navbar({ cartCount, onOpenCart }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
@@ -117,9 +118,13 @@ export default function Navbar({ cartCount }: NavbarProps) {
 
           {/* Cart & CTA (Right) */}
           <div className="flex-1 flex items-center justify-end gap-6">
-            <span className="hidden sm:inline" aria-live="polite">
+            <button
+              onClick={onOpenCart}
+              className="hidden sm:inline hover:text-white/60 transition-custom font-mono text-sm tracking-widest cursor-pointer focus-visible:outline focus-visible:outline-2"
+              aria-label={`Open cart. You have ${cartCount} items`}
+            >
               {nav.cartLabel} ({cartCount})
-            </span>
+            </button>
             <a
               href="#passes"
               className="hidden sm:inline-block border border-white px-4 py-2 hover:bg-white hover:text-bg transition-custom font-mono text-xs focus-visible:outline focus-visible:outline-2"
@@ -127,9 +132,13 @@ export default function Navbar({ cartCount }: NavbarProps) {
               {nav.cta.toUpperCase()}
             </a>
             {/* Mobile Cart Display */}
-            <span className="sm:hidden text-xs" aria-live="polite">
+            <button
+              onClick={onOpenCart}
+              className="sm:hidden font-mono text-xs tracking-widest cursor-pointer focus-visible:outline focus-visible:outline-2"
+              aria-label={`Open cart. You have ${cartCount} items`}
+            >
               C({cartCount})
-            </span>
+            </button>
           </div>
 
         </div>
@@ -190,9 +199,15 @@ export default function Navbar({ cartCount }: NavbarProps) {
             SHOP
           </a>
           <div className="h-[1px] bg-white/10 my-4"></div>
-          <span className="text-sm tracking-widest text-white/50 min-h-[44px] flex items-center justify-center">
+          <button
+            onClick={() => {
+              closeMenu();
+              onOpenCart();
+            }}
+            className="text-sm tracking-widest text-white/50 min-h-[44px] flex items-center justify-center hover:text-white transition-custom cursor-pointer focus-visible:outline"
+          >
             {nav.cartLabel} ({cartCount})
-          </span>
+          </button>
           <a
             href="#passes"
             onClick={closeMenu}
