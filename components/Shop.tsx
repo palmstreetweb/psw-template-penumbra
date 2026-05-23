@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { shop } from "@/lib/content";
 
 interface ShopProps {
@@ -11,6 +11,19 @@ export default function Shop({ onAddToCart }: ShopProps) {
   const [size, setSize] = useState("M");
   const [quantity, setQuantity] = useState(1);
   const [addedMessage, setAddedMessage] = useState("");
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  // Close dropdown on click outside
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const handleIncrement = () => {
     setQuantity((prev) => prev + 1);
@@ -52,28 +65,49 @@ export default function Shop({ onAddToCart }: ShopProps) {
 
             {/* Product Configuration */}
             <div className="space-y-6 max-w-sm scroll-reveal">
-              {/* Size Select */}
-              <div className="flex flex-col gap-2">
-                <label htmlFor="size-select" className="font-mono text-xs tracking-widest text-white/50 uppercase">
+              {/* Custom Size Select Dropdown */}
+              <div className="flex flex-col gap-2" ref={dropdownRef}>
+                <span className="font-mono text-xs tracking-widest text-white/50 uppercase">
                   SIZE:
-                </label>
+                </span>
                 <div className="relative">
-                  <select
-                    id="size-select"
-                    value={size}
-                    onChange={(e) => setSize(e.target.value)}
-                    className="w-full bg-black border border-white/20 text-white font-mono text-sm px-4 py-3 rounded-none appearance-none focus:border-white focus:outline-none cursor-pointer"
+                  <button
+                    type="button"
+                    onClick={() => setIsDropdownOpen((prev) => !prev)}
+                    className="w-full bg-black border border-white/20 text-white font-mono text-sm px-4 py-3 rounded-none text-left flex justify-between items-center hover:border-white/50 focus:border-white focus:outline-none cursor-pointer"
+                    aria-haspopup="listbox"
+                    aria-expanded={isDropdownOpen}
+                    aria-label="Select Monolith Tee Size"
                   >
-                    {shop.product.sizes.map((s) => (
-                      <option key={s} value={s}>
-                        {s}
-                      </option>
-                    ))}
-                  </select>
-                  {/* Select arrow */}
-                  <span className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-white/50 font-mono text-xs">
-                    ▼
-                  </span>
+                    <span>{size}</span>
+                    <span className="text-white/50 text-xs transition-transform duration-200" style={{ transform: isDropdownOpen ? "rotate(180deg)" : "rotate(0deg)" }}>
+                      ▼
+                    </span>
+                  </button>
+
+                  {isDropdownOpen && (
+                    <ul
+                      className="absolute top-full left-0 right-0 mt-1 bg-black border border-white text-white font-mono text-sm z-30 divide-y divide-white/10"
+                      role="listbox"
+                    >
+                      {shop.product.sizes.map((s) => (
+                        <li key={s} role="option" aria-selected={size === s}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSize(s);
+                              setIsDropdownOpen(false);
+                            }}
+                            className={`w-full text-left px-4 py-3 rounded-none transition-custom cursor-pointer ${
+                              size === s ? "bg-white text-black font-bold" : "hover:bg-zinc-900 hover:text-white"
+                            }`}
+                          >
+                            {s}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </div>
 
