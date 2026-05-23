@@ -4,7 +4,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-bg text-white/45 font-mono text-xs tracking-widest pt-24 pb-12 px-6 md:px-12 border-t border-white/10">
+    <footer className="bg-bg text-white/70 font-mono text-xs tracking-widest pt-24 pb-12 px-6 md:px-12 border-t border-white/10">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 scroll-reveal">
         
         {/* Left Side: Brand Line */}
@@ -21,14 +21,14 @@ export default function Footer() {
               href={`https://${social.toLowerCase()}.com/penumbra`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/70 hover:text-white transition-custom hover:underline focus-visible:outline focus-visible:outline-2"
+              className="text-white/85 hover:text-white transition-custom hover:underline focus-visible:outline focus-visible:outline-2"
             >
               {social.toUpperCase()}
             </a>
           ))}
           <a
             href="#"
-            className="text-white/70 hover:text-white transition-custom focus-visible:outline focus-visible:outline-2"
+            className="text-white/85 hover:text-white transition-custom focus-visible:outline focus-visible:outline-2"
             aria-label="Scroll back to top of the page"
           >
             TOP ↑
